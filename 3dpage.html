@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techfest 3D Experience</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #050508;
+            color: #fff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            overflow-x: hidden;
+            perspective: 1000px; /* Isse 3D depth milti hai */
+        }
+
+        header {
+            padding: 30px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: #00ffcc;
+            text-shadow: 0 0 10px #00ffcc;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #00ffcc, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 3D Object (Cube) Container */
+        .cube-wrapper {
+            width: 150px;
+            height: 150px;
+            perspective: 1000px;
+            margin-bottom: 50px;
+        }
+
+        /* Actual 3D Cube */
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateX(-20deg) rotateY(25deg);
+            transition: transform 0.5s ease;
+            animation: spin 8s infinite linear;
+        }
+
+        @keyframes spin {
+            from { transform: rotateX(-20deg) rotateY(0deg); }
+            to { transform: rotateX(-20deg) rotateY(360deg); }
+        }
+
+        /* Cube interaction on hover */
+        .cube-wrapper:hover .cube {
+            animation-play-state: paused;
+            transform: rotateX(45deg) rotateY(45deg) scale(1.1);
+            cursor: pointer;
+        }
+
+        /* Cube Faces */
+        .face {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border: 2px solid #00ffcc;
+            background: rgba(0, 255, 204, 0.1);
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        /* Positioning faces in 3D Space */
+        .front  { transform: translateZ(75px); background: rgba(0, 255, 204, 0.15); }
+        .back   { transform: rotateY(180deg) translateZ(75px); }
+        .right  { transform: rotateY(90deg) translateZ(75px); border-color: #ff00ff; box-shadow: 0 0 20px rgba(255, 0, 255, 0.4); color: #ff00ff;}
+        .left   { transform: rotateY(-90deg) translateZ(75px); }
+        .top    { transform: rotateX(90deg) translateZ(75px); }
+        .bottom { transform: rotateX(-90deg) translateZ(75px); }
+
+        .info-text {
+            max-width: 500px;
+            text-align: center;
+            color: #a0aec0;
+            line-height: 1.6;
+            font-size: 1.1rem;
+            transform: translateZ(30px); /* 3D pop effect */
+        }
+    </style>
+</head>
+<body>
+
+    <header>TECHFEST_3D // EXPERIMENTS</header>
+
+    <div class="container">
+        <h1>BUILD IN 3D</h1>
+
+        <!-- 3D Cube Object -->
+        <div class="cube-wrapper">
+            <div class="cube">
+                <div class="face front">TECH</div>
+                <div class="face back">FEST</div>
+                <div class="face right">3D</div>
+                <div class="face left">CORE</div>
+                <div class="face top">2026</div>
+                <div class="face bottom">NEXT</div>
+            </div>
+        </div>
+
+        <p class="info-text">Hover over the cybernetic matrix cube to interact with the 3D space. Built completely using hardware-accelerated CSS 3D transforms.</p>
+    </div>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techfest 3D Experience</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #050508;
+            color: #fff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            overflow-x: hidden;
+            perspective: 1000px; /* Isse 3D depth milti hai */
+        }
+
+        header {
+            padding: 30px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: #00ffcc;
+            text-shadow: 0 0 10px #00ffcc;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #00ffcc, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 3D Object (Cube) Container */
+        .cube-wrapper {
+            width: 150px;
+            height: 150px;
+            perspective: 1000px;
+            margin-bottom: 50px;
+        }
+
+        /* Actual 3D Cube */
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateX(-20deg) rotateY(25deg);
+            transition: transform 0.5s ease;
+            animation: spin 8s infinite linear;
+        }
+
+        @keyframes spin {
+            from { transform: rotateX(-20deg) rotateY(0deg); }
+            to { transform: rotateX(-20deg) rotateY(360deg); }
+        }
+
+        /* Cube interaction on hover */
+        .cube-wrapper:hover .cube {
+            animation-play-state: paused;
+            transform: rotateX(45deg) rotateY(45deg) scale(1.1);
+            cursor: pointer;
+        }
+
+        /* Cube Faces */
+        .face {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border: 2px solid #00ffcc;
+            background: rgba(0, 255, 204, 0.1);
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        /* Positioning faces in 3D Space */
+        .front  { transform: translateZ(75px); background: rgba(0, 255, 204, 0.15); }
+        .back   { transform: rotateY(180deg) translateZ(75px); }
+        .right  { transform: rotateY(90deg) translateZ(75px); border-color: #ff00ff; box-shadow: 0 0 20px rgba(255, 0, 255, 0.4); color: #ff00ff;}
+        .left   { transform: rotateY(-90deg) translateZ(75px); }
+        .top    { transform: rotateX(90deg) translateZ(75px); }
+        .bottom { transform: rotateX(-90deg) translateZ(75px); }
+
+        .info-text {
+            max-width: 500px;
+            text-align: center;
+            color: #a0aec0;
+            line-height: 1.6;
+            font-size: 1.1rem;
+            transform: translateZ(30px); /* 3D pop effect */
+        }
+    </style>
+</head>
+<body>
+
+    <header>TECHFEST_3D // EXPERIMENTS</header>
+
+    <div class="container">
+        <h1>BUILD IN 3D</h1>
+
+        <!-- 3D Cube Object -->
+        <div class="cube-wrapper">
+            <div class="cube">
+                <div class="face front">TECH</div>
+                <div class="face back">FEST</div>
+                <div class="face right">3D</div>
+                <div class="face left">CORE</div>
+                <div class="face top">2026</div>
+                <div class="face bottom">NEXT</div>
+            </div>
+        </div>
+
+        <p class="info-text">Hover over the cybernetic matrix cube to interact with the 3D space. Built completely using hardware-accelerated CSS 3D transforms.</p>
+    </div>
+
+</body>
+</html>
